@@ -1,0 +1,96 @@
+{
+  "verdict": "KILLED-AT-4",
+  "best_baseline": 0.7406,
+  "best_baseline_method": "B3_surface_canonicality",
+  "comm_auc": 0.7454,
+  "comm_ci": [
+    0.6780659496307782,
+    0.8099817698048069
+  ],
+  "gain": 0.0047999999999999154,
+  "local_auc": 0.81845,
+  "paired_M_comm_sonnet5_minus_B1_type_prior": [
+    0.24539999999999995,
+    0.15376032059727712,
+    0.34102924830390136,
+    0.0
+  ],
+  "paired_M_comm_sonnet5_minus_B2_context_centroid": [
+    0.01979999999999993,
+    -0.07372698276420156,
+    0.11481698991592426,
+    0.333
+  ],
+  "paired_M_comm_sonnet5_minus_B3_surface_canonicality": [
+    0.0047999999999999154,
+    -0.0805782642626779,
+    0.08963799404610669,
+    0.4425
+  ],
+  "paired_M_local_qwen14b_minus_B1_type_prior": [
+    0.31845,
+    0.223692734375,
+    0.4128285367441844,
+    0.0
+  ],
+  "paired_M_local_qwen14b_minus_B2_context_centroid": [
+    0.09284999999999999,
+    0.0036455720760045665,
+    0.1855276517585388,
+    0.019
+  ],
+  "paired_M_local_qwen14b_minus_B3_surface_canonicality": [
+    0.07784999999999997,
+    -0.002017837325901286,
+    0.1610026044743526,
+    0.029
+  ],
+  "paired_comm_minus_local": [
+    -0.07305000000000006,
+    -0.13838613325225033,
+    -0.007159939626775222,
+    0.9815
+  ],
+  "operating_point": {
+    "M_comm_sonnet5": {
+      "threshold": 0.68,
+      "precision": 0.6815,
+      "recall": 0.92,
+      "f1": 0.783
+    },
+    "M_local_qwen14b": {
+      "threshold": 0.85,
+      "precision": 0.8058,
+      "recall": 0.83,
+      "f1": 0.8177
+    }
+  },
+  "economics_comm": {
+    "cost_usd_total": 15.8104,
+    "cost_usd_per_call_mean": 0.07905,
+    "cost_usd_per_call_median": 0.06834,
+    "latency_ms_median": 2175,
+    "unparsed": 0
+  },
+  "unparsed_local": 0,
+  "memorization": {
+    "comm": {
+      "method": "comm",
+      "n": 30,
+      "keyed_f1_mean": 0.1132,
+      "scrambled_key_f1_mean": 0.1057,
+      "delta": 0.0075,
+      "keyed_f1_max": 0.25,
+      "near_exact_recall_ge_0.9": 0
+    },
+    "local": {
+      "method": "local",
+      "n": 30,
+      "keyed_f1_mean": 0.2161,
+      "scrambled_key_f1_mean": 0.2074,
+      "delta": 0.0087,
+      "keyed_f1_max": 0.381,
+      "near_exact_recall_ge_0.9": 0
+    }
+  }
+}

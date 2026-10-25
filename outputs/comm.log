@@ -1,0 +1,13 @@
+comm: 200 items, 0 cached, 200 to do
+  [20/200] 90s
+  [40/200] 178s
+  [60/200] 275s
+  [80/200] 371s
+  [100/200] 462s
+  [120/200] 545s
+  [140/200] 644s
+  [160/200] 742s
+  [180/200] 845s
+  [200/200] 938s
+M_comm_sonnet5: AUC=0.7454 [0.6781,0.8100]
+  {"cost_usd_total": 15.8104, "cost_usd_per_call_mean": 0.07905, "cost_usd_per_call_median": 0.06834, "latency_ms_median": 2175, "unparsed": 0}

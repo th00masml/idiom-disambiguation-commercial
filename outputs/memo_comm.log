@@ -1,0 +1,9 @@
+{
+  "method": "comm",
+  "n": 30,
+  "keyed_f1_mean": 0.1132,
+  "scrambled_key_f1_mean": 0.1057,
+  "delta": 0.0075,
+  "keyed_f1_max": 0.25,
+  "near_exact_recall_ge_0.9": 0
+}

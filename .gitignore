@@ -1,0 +1,16 @@
+.venv/
+data/raw/
+data/derived/profiles.jsonl
+__pycache__/
+venv/
+*.pyc
+.vocab_cache/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.gguf
+*.pt
+.DS_Store
