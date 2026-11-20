@@ -144,6 +144,26 @@ python memorization.py local && python memorization.py comm
 python report.py
 ```
 
+## Post-hoc: scores where the form cue is switched off (exploratory)
+
+Not preregistered; run after seeing run 1, so it is a hypothesis for run 2,
+not a finding. `src/exp_form_controlled.py`, cached scores only. Pair
+AUC = P(score of the idiomatic use > score of the literal use) within a
+type. Of the 100 pairs, 34 are ones where B3 gives no help (tie or points
+the wrong way, selected on form alone, not on any model output):
+
+| pairs | n | B3 | B2 | claude-sonnet-5 | qwen2.5:14b |
+|---|---|---|---|---|---|
+| B3 favours the idiomatic use | 66 | 1.000 | 0.758 | 0.833 | 0.818 |
+| B3 useless (tie or wrong way) | 34 | 0.309 | 0.735 | **0.632** [0.49, 0.78] | **0.809** [0.69, 0.91] |
+
+Qwen is flat across the two groups. Sonnet drops by 0.20 and its interval
+reaches 0.49. Local minus commercial on the 34 pairs: +0.176, CI
+[+0.044, +0.324]. So part of the commercial score in run 1 may have been the
+form cue, while the local model reads the sentence. n = 34, one subgroup cut,
+CIs by bootstrap over types: this is the reason run 2 matches on form up
+front, not evidence on its own.
+
 ## Limits
 
 - 200 items, English only, one corpus, one genre mix (BNC).
