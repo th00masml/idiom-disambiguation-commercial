@@ -18,7 +18,7 @@ scorer. The decision needs a model reading the sentence.
 
 **Do not claim.** That a frontier model does this well. It does not:
 `claude-sonnet-5` scored AUC 0.745 against 0.741 for a baseline that never
-looks at the sentence — verdict KILLED-AT-4 (`RESULTS.md`). And part of
+looks at the sentence — verdict KILLED-AT-4 (`../RESULTS.md`). And part of
 the accuracy any model appears to have on this corpus is a surface
 artifact (baseline B3), so real-world accuracy is probably lower than the
 table suggests.
@@ -29,7 +29,7 @@ or blocks. At the measured operating points, between 1 in 5 and 1 in 14
 flags is wrong. Sold as triage, that is useful. Sold as a gate, it is a
 liability.
 
-## The product: `src/idiomguard.py`
+## The product: `product/idiomguard.py` (`idiomguard.py` here)
 
 Two stages, and the split is the whole point.
 
@@ -94,7 +94,7 @@ through the Claude CLI, which carries its own agent system prompt, and
 therefore *measured* $0.068 median per call — ~28k cached plus ~9.8k
 cache-creation tokens of harness against 2 tokens of task. The $0.0011 is
 the same 350-in/5-out task priced at published API rates, which is what a
-deployment would actually pay. Both figures are in `RESULTS.md`; neither
+deployment would actually pay. Both figures are in `../RESULTS.md`; neither
 is hidden.
 
 At $0.006 per 1,000 words, a 100,000-word release costs about **$0.60** to

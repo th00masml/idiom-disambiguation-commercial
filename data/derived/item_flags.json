@@ -1,0 +1,55 @@
+{
+ "n_items": 200,
+ "n_flagged": 8,
+ "flags": {
+  "28643": {
+   "idiom": "break even",
+   "span": "even broken",
+   "label": 0,
+   "coverage": 0.5
+  },
+  "12830": {
+   "idiom": "break the ice",
+   "span": "ice was broken",
+   "label": 1,
+   "coverage": 0.5
+  },
+  "46581": {
+   "idiom": "eat someone alive",
+   "span": "eating me alive",
+   "label": 1,
+   "coverage": 0.67
+  },
+  "3433": {
+   "idiom": "eat someone alive",
+   "span": "eat Lemmy \u2014 alive",
+   "label": 0,
+   "coverage": 0.67
+  },
+  "43054": {
+   "idiom": "take someone to the cleaners",
+   "span": "took them to the cleaners",
+   "label": 1,
+   "coverage": 0.67
+  },
+  "45265": {
+   "idiom": "take someone to the cleaners",
+   "span": "take it to the cleaners",
+   "label": 0,
+   "coverage": 0.67
+  },
+  "31992": {
+   "idiom": "two a penny",
+   "span": "two pence",
+   "label": 0,
+   "coverage": 0.5
+  },
+  "42891": {
+   "idiom": "take a bow",
+   "span": "took away their bows",
+   "label": 0,
+   "coverage": null,
+   "manual": "'took away their bows' (archers' bows) is not a use of 'take a bow'"
+  }
+ }
+}

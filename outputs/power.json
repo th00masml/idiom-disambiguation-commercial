@@ -1,0 +1,38 @@
+{
+  "M_comm_sonnet5-B3_surface_canonicality": {
+    "obs": 0.0047999999999999154,
+    "se200": 0.043851110571842676,
+    "n80": 1208,
+    "n90": 1617
+  },
+  "M_local_qwen14b-B3_surface_canonicality": {
+    "obs": 0.07784999999999997,
+    "se200": 0.0409411010284488,
+    "n80": 1053,
+    "n90": 1409
+  },
+  "M_local_qwen14b-M_comm_sonnet5": {
+    "obs": 0.07305000000000006,
+    "se200": 0.03361219436134771,
+    "n80": 710,
+    "n90": 950
+  },
+  "sensitivity": {
+    "B2_context_centroid": {
+      "all": 0.7256,
+      "clean": 0.7239283776451438
+    },
+    "B3_surface_canonicality": {
+      "all": 0.7406,
+      "clean": 0.7479652740097666
+    },
+    "M_comm_sonnet5": {
+      "all": 0.7454,
+      "clean": 0.7490504612045578
+    },
+    "M_local_qwen14b": {
+      "all": 0.81845,
+      "clean": 0.8157894736842105
+    }
+  }
+}

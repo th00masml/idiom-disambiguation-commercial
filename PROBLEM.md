@@ -119,7 +119,7 @@ the verdict is KILLED-AT-4, stated plainly.
 
 Secondary questions, not part of the kill test: (a) is the frontier call
 worth it over the local 14B; (b) measured cost and latency per decision,
-which the commercial case in COMMERCIAL.md is required to use rather than
+which the commercial case in product/COMMERCIAL.md is required to use rather than
 assume.
 
 No threshold moves after seeing the model numbers.

@@ -1,1 +1,9 @@
+# Only third-party Python dependency. Everything else is the standard library.
+# Tested on Python 3.13 with numpy 2.5.2 and 2.5.3.
 numpy==2.5.2
+
+# Not installable with pip (record the exact versions with
+# `python src/record_env.py <tag>` -> outputs/environment_<tag>.json):
+#   - Ollama serving qwen2.5:14b          (local instrument; digest recorded)
+#   - Claude CLI `claude`                 (run 1 commercial instrument only)
+#   - ANTHROPIC_API_KEY + CLAUDE_API_MODEL (run 2 commercial instrument)

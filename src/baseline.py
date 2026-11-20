@@ -27,9 +27,10 @@ import re
 from common import DERIVED, save_scores, tokens
 
 
-def load():
-    items = [json.loads(l) for l in open(os.path.join(DERIVED, "items.jsonl"))]
-    profs = [json.loads(l) for l in open(os.path.join(DERIVED, "profiles.jsonl"))]
+def load(tag=""):
+    """tag "" = run-1 set; tag "_matched" = canonicality-controlled run-2 set."""
+    items = [json.loads(l) for l in open(os.path.join(DERIVED, f"items{tag}.jsonl"))]
+    profs = [json.loads(l) for l in open(os.path.join(DERIVED, f"profiles{tag}.jsonl"))]
     return items, profs
 
 
@@ -108,13 +109,14 @@ def b3_surface_canonicality(items):
                                     _norm(it["idiom"])).ratio() for it in items]
 
 
-def main():
-    items, profs = load()
+def main(tag=""):
+    items, profs = load(tag)
     print(f"{len(items)} items, {len(profs)} profile instances")
-    save_scores("B1_type_prior", items, b1_type_prior(items, profs))
-    save_scores("B2_context_centroid", items, b2_context_centroid(items, profs))
-    save_scores("B3_surface_canonicality", items, b3_surface_canonicality(items))
+    save_scores("B1_type_prior" + tag, items, b1_type_prior(items, profs))
+    save_scores("B2_context_centroid" + tag, items, b2_context_centroid(items, profs))
+    save_scores("B3_surface_canonicality" + tag, items, b3_surface_canonicality(items))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main("_matched" if "matched" in sys.argv[1:] else "")

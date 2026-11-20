@@ -10,8 +10,8 @@ import statistics
 import sys
 import time
 
-from common import (DERIVED, OUT, generate_comm, generate_local, parse_score,
-                    save_scores)
+from common import (DERIVED, OUT, generate_comm, generate_comm_api,
+                    generate_local, parse_score, save_scores)
 
 SYSTEM = ("You are a lexicographer judging idiomatic versus literal usage. "
           "Reply with only a single number between 0.00 and 1.00, nothing else.")
@@ -31,10 +31,10 @@ FOLLOWING SENTENCE: {it['after']}
 Probability that this occurrence is IDIOMATIC (0.00 = certainly literal / compositional, 1.00 = certainly idiomatic / figurative). Number only."""
 
 
-def main(method):
+def main(method, tag=""):
     os.makedirs(OUT, exist_ok=True)
-    items = [json.loads(l) for l in open(os.path.join(DERIVED, "items.jsonl"))]
-    raw_path = os.path.join(OUT, f"raw_{method}.jsonl")
+    items = [json.loads(l) for l in open(os.path.join(DERIVED, f"items{tag}.jsonl"))]
+    raw_path = os.path.join(OUT, f"raw_{method}{tag}.jsonl")
     done = {}
     if os.path.exists(raw_path):
         for l in open(raw_path):
@@ -49,6 +49,8 @@ def main(method):
         pr = prompt(it)
         if method == "local":
             out, meta = generate_local(SYSTEM + "\n\n" + pr, num_predict=8)
+        elif method == "api":
+            out, meta = generate_comm_api(pr, system=SYSTEM)
         else:
             out, meta = generate_comm(pr, system=SYSTEM)
         rec = {"iid": it["iid"], "raw": out[:32], "score": parse_score(out)}
@@ -75,11 +77,13 @@ def main(method):
         econ["latency_ms_median"] = round(statistics.median(lats))
     econ["unparsed"] = unparsed
 
-    name = {"local": "M_local_qwen14b", "comm": "M_comm_sonnet5"}[method]
+    name = {"local": "M_local_qwen14b", "comm": "M_comm_sonnet5",
+            "api": "M_api_sonnet"}[method] + tag
     save_scores(name, items, scores, extra=econ)
     if econ:
         print("  " + json.dumps(econ))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "local")
+    main(sys.argv[1] if len(sys.argv) > 1 else "local",
+         "_matched" if "matched" in sys.argv[2:] else "")

@@ -130,6 +130,36 @@ def generate_comm(prompt, system=None, model=COMM_MODEL, timeout=180):
     }
 
 
+def generate_comm_api(prompt, system=None, model=None, timeout=60):
+    """Direct Messages API call: temperature 0, no agent harness, so the input
+    is the task only (~350 tokens) instead of ~28k tokens of CLI system prompt.
+    Needs ANTHROPIC_API_KEY. Model id comes from CLAUDE_API_MODEL (default
+    COMM_MODEL). Cost is not reported by the API; tokens are, so price it from
+    the published rate card at analysis time."""
+    import time
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise SystemExit("ANTHROPIC_API_KEY is not set")
+    body = {"model": model or os.environ.get("CLAUDE_API_MODEL", COMM_MODEL),
+            "max_tokens": 8, "temperature": 0.0,
+            "messages": [{"role": "user", "content": prompt}]}
+    if system:
+        body["system"] = system
+    req = urllib.request.Request(
+        "https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+                 "content-type": "application/json"})
+    t0 = time.time()
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        d = json.load(r)
+    u = d.get("usage") or {}
+    text = "".join(b.get("text", "") for b in d.get("content", []))
+    return text.strip(), {"duration_ms": round((time.time() - t0) * 1000),
+                          "in_tok": u.get("input_tokens"),
+                          "out_tok": u.get("output_tokens"),
+                          "model": d.get("model")}
+
+
 def parse_score(s):
     m = re.search(r"(0?\.\d+|1(?:\.0+)?|0|1)", (s or "").strip())
     if not m:

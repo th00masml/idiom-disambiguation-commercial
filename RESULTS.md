@@ -127,7 +127,7 @@ tokens of actual task content, against ~28k cached and ~9.8k
 cache-creation tokens of harness. The task itself is roughly 350 input and
 5 output tokens — on the order of $0.001 per call at published API rates,
 about seventy times less. Any deployment would call the API directly.
-`COMMERCIAL.md` uses the API figure and says so; the $0.079 is reported
+`product/COMMERCIAL.md` uses the API figure and says so; the $0.079 is reported
 here because it is what this run actually spent.
 
 The local model: $0 marginal, ~0.9 s per decision on the same hardware,
