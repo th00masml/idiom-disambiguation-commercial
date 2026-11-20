@@ -74,6 +74,7 @@ python flag_items.py                      # distant-match flags -> item_flags.js
 python power.py                           # sample-size / sensitivity from cached scores
 python build_matched.py                   # canonicality-controlled set (B3 = 0.500)
 python baseline.py matched
+python baseline_strong.py                 # B4a/B4b supervised context baselines (~8 min, numpy)
 python score.py local matched && ANTHROPIC_API_KEY=... python score.py api matched
 ```
 

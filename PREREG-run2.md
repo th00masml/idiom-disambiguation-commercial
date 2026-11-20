@@ -20,6 +20,29 @@ the matched set (verified, `outputs/scores_B*_matched.json`). B2 (lexical
 context centroid) is the baseline to beat: 0.6234 on this set, CI
 [0.593, 0.655].
 
+## Amendment 1 (2026-11-20, before any run-2 model call): stronger baseline
+
+`src/baseline_strong.py` adds two supervised context-only baselines, trained
+on profile instances only, L2 strength chosen by cross-validation inside the
+profiles (the items were not used to choose anything):
+
+| baseline | matched-set AUC | type-cluster 95% CI |
+|---|---|---|
+| B2 lexical centroid | 0.6234 | [0.593, 0.655] (iid) |
+| **B4a global logistic regression** | **0.6834** | [0.653, 0.713] |
+| B4b global + type-specific words | 0.6754 | [0.650, 0.700] |
+
+Cross-validated within-type AUC inside the profiles was higher (0.71 to
+0.73), so matching on form and variant makes the items harder than the
+training distribution; that gap is expected, not hidden.
+
+The primary comparator in H1 is therefore the best of B2, B4a, B4b by AUC
+on the matched items (currently B4a, 0.683), chosen by this rule now and not
+revisited after model scores exist. Taking the maximum of three can only
+raise the bar. Consequence: H1 passes only if `qwen2.5:14b` reaches about
+0.733 or more on the matched set. Run 1's 0.818 came from a set that still
+carried the form cue, so it does not imply this.
+
 ## Instruments
 
 - Local: `qwen2.5:14b`, Ollama, temperature 0, seed 7. Digest recorded with
