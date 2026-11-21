@@ -1,6 +1,7 @@
 # Only third-party Python dependency. Everything else is the standard library.
-# Tested on Python 3.13 with numpy 2.5.2 and 2.5.3.
-numpy==2.5.2
+# Run-1 numbers were produced on Python 3.13 with numpy 2.5.2/2.5.3. The code
+# uses only basic numpy, so any numpy >= 1.26 works (Python 3.10 gets 2.2.x).
+numpy>=1.26
 
 # Not installable with pip (record the exact versions with
 # `python src/record_env.py <tag>` -> outputs/environment_<tag>.json):
