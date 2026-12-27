@@ -89,3 +89,12 @@ python report.py
 
 Cached model outputs are committed under `outputs/`, so `report.py`
 reproduces every number without re-querying either model.
+
+## License
+
+Code and documentation: [PolyForm Strict License 1.0.0](LICENSE). You may read
+and run them for noncommercial purposes. Commercial use, redistribution and
+derived works need a separate licence from the author: barteknawara@gmail.com.
+
+`data/derived/` and `outputs/` contain material derived from MAGPIE and stay
+under CC-BY 4.0, see [`DATA-LICENSES.md`](DATA-LICENSES.md).

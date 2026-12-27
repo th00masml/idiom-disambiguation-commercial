@@ -1,5 +1,8 @@
 # Data licenses
 
+This file covers data and models. Code and documentation are under the
+PolyForm Strict License 1.0.0, see `LICENSE`.
+
 ## 1. Source book (public domain)
 
 Logan Pearsall Smith, *Words and Idioms: Studies in the English Language*
