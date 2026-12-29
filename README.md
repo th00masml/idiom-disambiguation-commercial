@@ -1,5 +1,23 @@
 # idiom-disambiguation-commercial
 
+> **Correction, 29 December 2026.** The commercial scores below were
+> collected through Claude Code (`claude -p`), which adds tens of thousands of
+> tokens of its own instructions to every question. Asked the same 200
+> questions straight through the API, `claude-sonnet-5` scores **AUC 0.958**
+> [0.929, 0.982], not 0.745 (199 usable replies). Two conclusions below no
+> longer hold:
+>
+> - "The local 14B beats the frontier model" is reversed: the local model is
+>   behind by 0.138 [0.089, 0.189].
+> - The outcome KILLED-AT-4 came from the route, not the model: the gain over
+>   the best baseline is +0.216 [0.159, 0.274], where +0.05 was required.
+>
+> On 900 further MAGPIE sentences asked both ways in December, the same model
+> scored 0.907 through the API and 0.712 through Claude Code. Which part of the
+> route does the harm is not known. The text and numbers below, and those in
+> `RESULTS.md` and `COMMERCIAL.md`, are left as first written. The new replies
+> are not in this repository.
+
 `break the ice` is an idiom. "The expedition team spent the morning
 breaking the ice to collect water" is not an idiomatic use of it. No list
 of idioms can tell those apart — only the sentence around them can.
